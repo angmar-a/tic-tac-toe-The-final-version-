@@ -1,5 +1,5 @@
 from .board import Board
-
+import time
 class Game:
     def __init__(self, p1, p2):
         self.board = Board()
@@ -16,10 +16,20 @@ class Game:
             w = self.board.winner()
             if w:
                 print("\n" + self.board.render())
-                print(f"\n{player.name} ({w}) wins!")
+                for _ in range(2):  # Repeat the animation 3 times
+                    for dots in ["", ".", "..", "..."]:
+                        print(f"\rAnd{dots}   ", end="", flush=True)
+                        time.sleep(0.5)
+                time.sleep(2)
+                print(f"\n{player.name} ({w}) win!")
                 return
             if self.board.is_full():
                 print("\n" + self.board.render())
+                for _ in range(2):  # Repeat the animation 3 times
+                    for dots in ["", ".", "..", "..."]:
+                        print(f"\rAnd{dots}   ", end="", flush=True)
+                        time.sleep(0.5)
+                time.sleep(2)
                 print("\nIt's a draw!")
                 return
 
